@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Sheet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header no-print">
+      <div class="brand">
+        <span class="brand-tag" aria-hidden="true">PROD</span>
+        <h1 class="brand-title">Call Sheet</h1>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Call sheet sections">
+        <button
+          type="button"
+          id="tab-edit"
+          class="tab-btn is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-edit"
+          data-tab="edit"
+        >
+          Edit
+        </button>
+        <button
+          type="button"
+          id="tab-sheet"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-sheet"
+          data-tab="sheet"
+        >
+          Call Sheet
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- EDIT SECTION -->
+      <section
+        id="panel-edit"
+        class="tab-panel is-active no-print"
+        role="tabpanel"
+        aria-labelledby="tab-edit"
+      >
+        <!-- Shoot Day Details -->
+        <article class="card">
+          <h2 class="card-title">Shoot Day</h2>
+          <form id="shoot-form" class="stack-form" novalidate>
+            <div class="field-group">
+              <label for="shoot-date">Shoot Date</label>
+              <input
+                type="date"
+                id="shoot-date"
+                name="date"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="shoot-location">Location</label>
+              <input
+                type="text"
+                id="shoot-location"
+                name="location"
+                placeholder="e.g. Stage 3, Astoria Studios"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="shoot-call-time">General Call Time</label>
+              <input
+                type="text"
+                id="shoot-call-time"
+                name="generalCallTime"
+                placeholder="e.g. 06:30 or 6:30 AM"
+                autocomplete="off"
+                required
+              >
+              <p class="field-hint">Accepts 24-hour (14:30) or AM/PM (2:30 PM).</p>
+            </div>
+
+            <p id="shoot-message" class="form-feedback" role="status" aria-live="polite" hidden></p>
+
+            <button type="submit" class="btn btn-primary">Save Shoot Day</button>
+          </form>
+        </article>
+
+        <!-- Scenes -->
+        <article class="card">
+          <h2 class="card-title">Scenes</h2>
+          <form id="scene-form" class="stack-form" novalidate>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="scene-number">Scene #</label>
+                <input
+                  type="text"
+                  id="scene-number"
+                  name="sceneNumber"
+                  placeholder="e.g. 12A"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="scene-time">Time</label>
+                <input
+                  type="text"
+                  id="scene-time"
+                  name="time"
+                  placeholder="e.g. 08:30 or 2:15 PM"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="scene-description">Short Description</label>
+              <input
+                type="text"
+                id="scene-description"
+                name="description"
+                placeholder="e.g. INT. DINER - RAINY NIGHT"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <p id="scene-message" class="form-feedback" role="status" aria-live="polite" hidden></p>
+
+            <button type="submit" class="btn btn-primary">Add Scene</button>
+          </form>
+
+          <div class="entries-block">
+            <h3 class="entries-heading">Added Scenes (<span id="edit-scenes-count">0</span>)</h3>
+            <ul id="edit-scenes-list" class="entries-list" aria-live="polite"></ul>
+          </div>
+        </article>
+
+        <!-- Cast -->
+        <article class="card">
+          <h2 class="card-title">Cast</h2>
+          <form id="cast-form" class="stack-form" novalidate>
+            <div class="field-group">
+              <label for="cast-name">Actor Name</label>
+              <input
+                type="text"
+                id="cast-name"
+                name="name"
+                placeholder="e.g. Maya Lin"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="cast-character">Character</label>
+                <input
+                  type="text"
+                  id="cast-character"
+                  name="character"
+                  placeholder="e.g. Det. Vega"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="cast-time">Call Time</label>
+                <input
+                  type="text"
+                  id="cast-time"
+                  name="callTime"
+                  placeholder="e.g. 07:00 or 7:00 AM"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+            </div>
+
+            <p id="cast-message" class="form-feedback" role="status" aria-live="polite" hidden></p>
+
+            <button type="submit" class="btn btn-primary">Add Cast</button>
+          </form>
+
+          <div class="entries-block">
+            <h3 class="entries-heading">Added Cast (<span id="edit-cast-count">0</span>)</h3>
+            <ul id="edit-cast-list" class="entries-list" aria-live="polite"></ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- CALL SHEET VIEW SECTION -->
+      <section
+        id="panel-sheet"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-sheet"
+        hidden
+      >
+        <div class="sheet-actions no-print">
+          <button type="button" id="print-btn" class="btn btn-primary">Print Call Sheet</button>
+          <button type="button" id="share-btn" class="btn btn-secondary">Share</button>
+        </div>
+
+        <p id="share-status" class="share-status no-print" role="status" aria-live="polite" hidden></p>
+
+        <article class="callsheet-doc" aria-label="Printable call sheet">
+          <header class="sheet-header">
+            <div class="sheet-title-row">
+              <span class="sheet-kicker">PRODUCTION CALL SHEET</span>
+              <div class="general-call-box">
+                <span class="meta-label">GENERAL CALL</span>
+                <strong id="view-call-time" class="general-call-value">—</strong>
+              </div>
+            </div>
+
+            <dl class="shoot-meta-grid">
+              <div class="meta-item">
+                <dt class="meta-label">SHOOT DATE</dt>
+                <dd id="view-date" class="meta-value">—</dd>
+              </div>
+              <div class="meta-item">
+                <dt class="meta-label">LOCATION</dt>
+                <dd id="view-location" class="meta-value">—</dd>
+              </div>
+            </dl>
+          </header>
+
+          <section class="sheet-section" aria-labelledby="sheet-scenes-heading">
+            <h2 id="sheet-scenes-heading" class="sheet-section-title">
+              Scenes <span id="view-scenes-count" class="count-pill">0</span>
+            </h2>
+            <div id="view-scenes-container"></div>
+          </section>
+
+          <section class="sheet-section" aria-labelledby="sheet-cast-heading">
+            <h2 id="sheet-cast-heading" class="sheet-section-title">
+              Cast <span id="view-cast-count" class="count-pill">0</span>
+            </h2>
+            <div id="view-cast-container"></div>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="timeSort.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
