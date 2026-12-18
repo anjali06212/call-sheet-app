@@ -1,32 +1,77 @@
 # Call Sheet
 
-A tiny, mobile-first film shoot call sheet web app built with plain HTML, CSS, and JavaScript. No frameworks, no build step, and no backend — data persists in `localStorage` and can be shared via URL or printed in black and white.
+A simple, mobile-first film shoot call sheet web application built using plain HTML, CSS, and JavaScript. No frameworks, build tools, or backend required.
+
+The application allows users to organize shoot-day details, manage scenes and cast members, and generate a printable call sheet. Data is saved in browser `localStorage` and can be shared through a URL.
 
 ## Live Demo
 
-- Live demo: https://anjali06212.github.io/call-sheet-app/?utm_source=chatgpt.com
+[Open Call Sheet App](https://anjali06212.github.io/call-sheet-app/)
 
 ## Features
 
-- **Shoot Day Details**: Set shoot date, location, and general call time.
-- **Scenes & Cast**: Add and delete scenes (scene number, short description, time) and cast members (name, character, call time).
-- **Chronological Sorting**: Sorts both 24-hour (`06:30`, `14:00`) and 12-hour AM/PM (`6:30 AM`, `2:00 PM`) times accurately.
-- **Print & Share**: Black-and-white `@media print` layout and a Share button using the Web Share API with a copy-link fallback.
-- **Offline Persistence**: Automatically saves entries in `localStorage`.
+- **Shoot Day Details:** Set the shoot date, location, and general call time.
+- **Scenes & Cast Management:** Add and delete scenes (scene number, description, time) and cast members (name, character, call time).
+- **Chronological Sorting:** Automatically sorts scenes and cast by time, supporting both 24-hour (`06:30`, `14:00`) and 12-hour AM/PM (`6:30 AM`, `2:00 PM`) formats.
+- **Print & Share:** Generate a black-and-white printable call sheet and share it using the Web Share API with a clipboard fallback.
+- **Local Data Persistence:** Automatically saves entries in browser `localStorage`.
+- **Responsive Design:** Mobile-first layout with simple navigation and no horizontal scrolling.
 
-## How to Run
+## Technologies Used
 
-1. Open `index.html` directly in any modern browser, or serve the folder locally:
-   ```sh
-   python3 -m http.server 8000
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser LocalStorage API
+- Web Share API
+- Node.js built-in test runner
+
+## How to Run Locally
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/anjali06212/call-sheet-app.git
    ```
-   Then open `http://localhost:8000` in your browser.
-2. To host on **GitHub Pages**, push this repository to GitHub and enable Pages from the root directory (`/`).
+
+2. Navigate into the project folder:
+
+   ```bash
+   cd call-sheet-app
+   ```
+
+3. Start a local server:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+4. Open `http://localhost:8000` in your browser.
 
 ## How to Run the Tests
 
-Requires Node.js (v18+):
+Requires Node.js v18 or later.
 
-```sh
+Run the following command:
+
+```bash
 node --test timeSort.test.js
 ```
+
+The tests cover:
+- Mixed 12-hour and 24-hour time sorting.
+- Midnight and noon edge cases.
+- Non-mutating sorting and custom object keys.
+- Invalid and empty time handling.
+
+## Deployment
+
+This project is hosted using GitHub Pages.
+
+The website is deployed directly from the `main` branch using the repository root directory.
+
+**Live URL:** https://anjali06212.github.io/call-sheet-app/
+
+## License
+
+This project is open-source and available for personal and educational use.
