@@ -4,7 +4,7 @@ A tiny, mobile-first film shoot call sheet web app built with plain HTML, CSS, a
 
 ## Live Demo
 
-- Live demo: [Call sheet app]([url](https://anjali06212.github.io/call-sheet-app/?utm_source=chatgpt.com))
+- Live demo: https://anjali06212.github.io/call-sheet-app/?utm_source=chatgpt.com
 
 ## Features
 
